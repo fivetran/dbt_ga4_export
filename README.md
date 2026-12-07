@@ -47,7 +47,7 @@ By default, this package materializes the following final tables:
 To use this dbt package, you must have the following:
 
 - At least one Fivetran GA4 Export connection syncing data into your destination.
-- A **BigQuery**, **Snowflake**, **Redshift**, **PostgreSQL**, **Databricks**, or **DuckDB** destination.
+- A **BigQuery**, **Snowflake**, **Redshift**, **PostgreSQL**, **Databricks**, or **DuckDB** destination, or a Fivetran **Managed Data Lake Service (MDLS)** destination with [Lake Compute](https://docs.getdbt.com/docs/lake-compute) enabled (requires dbt v2).
 
 #### Connector Restrictions
 This package is designed for connections using the [default *column* sync mode](https://fivetran.com/docs/connectors/applications/google-analytics-4-export#columnsmode), not the *json* sync mode. It also assumes the [underlying schema](https://fivetran.com/docs/connectors/applications/google-analytics-4-export#schemainformation) corresponds to connector versions synced after July 24, 2023.
@@ -79,7 +79,7 @@ Include the following ga4_export package version in your `packages.yml` file:
 ```yaml
 packages:
   - package: fivetran/ga4_export
-    version: [">=0.8.0", "<0.9.0"] # we recommend using ranges to capture non-breaking changes automatically
+    version: [">=0.9.0", "<0.10.0"] # we recommend using ranges to capture non-breaking changes automatically
 ```
 
 ### Define database and schema variables

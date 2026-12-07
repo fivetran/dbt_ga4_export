@@ -2,7 +2,7 @@
     config(
         materialized='incremental' if ga4_export.is_incremental_compatible() else 'table',
         unique_key='session_id',
-        incremental_strategy='insert_overwrite' if target.type in ('bigquery', 'spark', 'databricks') else 'delete+insert',
+        incremental_strategy='insert_overwrite' if target.type in ('bigquery', 'spark', 'databricks', 'lakecompute') else 'delete+insert',
         partition_by={"field": "session_start_time","data_type": "timestamp"} if target.type not in ('spark', 'databricks', 'duckdb') else ['session_start_time'],
         cluster_by=['session_id'],
         file_format='delta'
